@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Optical Care Innovation</title>
+  <style>
+    /* ===== Base Styles from your provided CSS ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #334155;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #64748b;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #3b82f6;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* ===== FAQ Section ===== */
+    .faq-section {
+      margin-top: 100px;
+      padding: 4rem 0;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .section-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .logo::before {
+            content: "👁️";
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+
+    .faq-item {
+      background: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .faq-question {
+      padding: 1.2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+
+    .faq-question:hover {
+      background: #e2e8f0;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      padding: 0 1.2rem;
+      color: #64748b;
+      font-size: 1rem;
+      transition: max-height 0.4s ease, padding 0.4s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 300px;
+      padding: 1rem 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav class="container">
+      <div class="logo">
+                VisionCare AI
+      </div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('disorders') }}">Disorders</a></li>
+        <li><a href="{{ url_for('predict') }}">Predict</a></li>
+        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">What is Optical Care Innovation?</div>
+        <div class="faq-answer">An AI-powered platform to detect retinal diseases from OCT and Fundus scans.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is this a medical diagnosis?</div>
+        <div class="faq-answer">No. This is an AI-based screening tool. Always consult a doctor for medical advice.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is my image data stored?</div>
+        <div class="faq-answer">No. Your image data is processed securely and not stored.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">What types of scans are supported?</div>
+        <div class="faq-answer">We currently support OCT and Fundus images for various retinal disease detection.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How accurate is the detection?</div>
+        <div class="faq-answer">Our AI models achieve high accuracy, but results should be confirmed by a medical professional.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Do I need an account to use it?</div>
+        <div class="faq-answer">No account is required for basic predictions. However, registered users can track their history.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Is the service free?</div>
+        <div class="faq-answer">Basic usage is free, but premium features may require a subscription.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Can I use it on mobile devices?</div>
+        <div class="faq-answer">Yes. The platform is fully responsive and works on smartphones, tablets, and desktops.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Which diseases can be detected?</div>
+        <div class="faq-answer">It can screen for conditions like diabetic retinopathy, macular degeneration, and glaucoma.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">How long does the analysis take?</div>
+        <div class="faq-answer">Typically, results are generated in under 10 seconds depending on internet speed and image size.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dropdown Script -->
+  <script>
+    document.querySelectorAll('.faq-question').forEach(question => {
+      question.addEventListener('click', () => {
+        const faqItem = question.parentElement;
+        
+        // Close all others
+        document.querySelectorAll('.faq-item').forEach(item => {
+          if (item !== faqItem) item.classList.remove('active');
+        });
+
+        // Toggle current
+        faqItem.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>

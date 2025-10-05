@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - VisionCare AI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #334155;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #64748b;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #3b82f6;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: #3b82f6;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after, .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 80px;
+      padding: 4rem 0;
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 1rem;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #64748b;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Main Content */
+    .contact-main {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      background: #f8fafc;
+      padding: 2.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .contact-form h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Contact Info */
+    .contact-info {
+      padding: 2rem 0;
+    }
+
+    .contact-info h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 2rem;
+    }
+
+    .info-cards {
+      display: grid;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .info-card {
+      display: flex;
+      align-items: center;
+      padding: 1.5rem;
+      background: #f8fafc;
+      border-radius: 15px;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.1);
+    }
+
+    .info-icon {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+      margin-right: 1rem;
+      flex-shrink: 0;
+    }
+
+    .info-content h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .info-content p {
+      color: #64748b;
+    }
+
+    /* Doctors Section */
+    .doctors-section {
+      padding: 5rem 0;
+      background: #f8fafc;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 1rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.1rem;
+      color: #64748b;
+      margin-bottom: 3rem;
+    }
+
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
+
+    .doctor-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .doctor-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    }
+
+    .doctor-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15);
+    }
+
+    .doctor-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .doctor-avatar {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-right: 1rem;
+    }
+
+    .doctor-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+    }
+
+    .doctor-specialty {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+
+    .doctor-info {
+      margin-bottom: 1rem;
+    }
+
+    .doctor-info h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 0.5rem;
+    }
+
+    .doctor-info p {
+      color: #64748b;
+      line-height: 1.5;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .contact-item span {
+      margin-right: 0.5rem;
+      color: #3b82f6;
+    }
+
+    .rating {
+      display: flex;
+      align-items: center;
+      margin-top: 1rem;
+    }
+
+    .stars {
+      color: #f59e0b;
+      margin-right: 0.5rem;
+    }
+
+    .rating-text {
+      font-size: 0.9rem;
+      color: #64748b;
+    }
+
+    /* Emergency Section */
+    .emergency-section {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: white;
+      padding: 3rem 0;
+      text-align: center;
+    }
+
+    .emergency-content h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .emergency-content p {
+      font-size: 1.1rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+
+    .emergency-numbers {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .emergency-number {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 1rem 2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .doctors-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .emergency-numbers {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-links {
+        gap: 1rem;
+      }
+
+      .container {
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo">VisionCare AI</div>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('disorders') }}">Disorders</a></li>
+        <li><a href="{{ url_for('predict') }}">Predict</a></li>
+        <li><a href="{{ url_for('faq') }}">FAQ</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Get in <span class="highlight">Touch</span></h1>
+      <p>Connect with our team of experts and leading ophthalmologists in Tamil Nadu for comprehensive eye care solutions</p>
+    </div>
+  </section>
+
+  <section class="doctors-section">
+    <div class="container">
+      <h2 class="section-title">Top Ophthalmologists in <span class="highlight">Tamil Nadu</span></h2>
+      <p class="section-subtitle">Connect with leading eye care specialists across Tamil Nadu for expert consultation and treatment</p>
+      
+      <div class="doctors-grid">
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DR</div>
+            <div>
+              <div class="doctor-name">Dr. Rajesh Kumar</div>
+              <div class="doctor-specialty">Retinal Specialist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Diabetic Retinopathy, Age-related Macular Degeneration, Retinal Detachment Surgery</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>25+ years in retinal diseases and vitreoretinal surgery</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Sankara Nethralaya, Chennai</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 44 2827 1616</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>rajesh@sankararetina.com</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.9/5 (200+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DM</div>
+            <div>
+              <div class="doctor-name">Dr. Meera Srinivasan</div>
+              <div class="doctor-specialty">Glaucoma Specialist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Glaucoma Surgery, Pediatric Ophthalmology, Corneal Transplantation</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>20+ years in glaucoma management and pediatric eye care</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Aravind Eye Care System, Madurai</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 452 253 5356</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>meera@aravind.org</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.8/5 (180+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DA</div>
+            <div>
+              <div class="doctor-name">Dr. Anand Krishnan</div>
+              <div class="doctor-specialty">Corneal Specialist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Corneal Transplant, LASIK Surgery, Keratoconus Treatment</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>18+ years in corneal diseases and refractive surgery</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Dr. Agarwal's Eye Hospital, Chennai</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 44 4271 0000</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>anand@dragarwal.com</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.7/5 (150+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DP</div>
+            <div>
+              <div class="doctor-name">Dr. Priya Lakshmi</div>
+              <div class="doctor-specialty">Oculoplastic Surgeon</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Eyelid Surgery, Orbital Disorders, Tear Duct Problems</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>15+ years in oculoplastic and reconstructive surgery</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Apollo Hospitals, Chennai</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 44 2829 3333</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>priya@apolloeyes.com</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.9/5 (120+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DS</div>
+            <div>
+              <div class="doctor-name">Dr. Suresh Babu</div>
+              <div class="doctor-specialty">Cataract Specialist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Phacoemulsification, Premium IOL Implants, Complex Cataract Surgery</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>22+ years in cataract and lens replacement surgery</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Rajan Eye Care Hospital, Coimbatore</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 422 439 4000</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>suresh@rajaneyecare.com</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.8/5 (190+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DK</div>
+            <div>
+              <div class="doctor-name">Dr. Kavitha Rani</div>
+              <div class="doctor-specialty">Pediatric Ophthalmologist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Pediatric Eye Care, Squint Surgery, Childhood Blindness Prevention</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>16+ years in pediatric ophthalmology and strabismus</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Lotus Eye Hospital, Salem</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 427 244 5555</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>kavitha@lotuseyecare.in</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.9/5 (140+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DV</div>
+            <div>
+              <div class="doctor-name">Dr. Venkat Raman</div>
+              <div class="doctor-specialty">Neuro-Ophthalmologist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Optic Nerve Disorders, Visual Field Defects, Double Vision</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>14+ years in neuro-ophthalmology and vision rehabilitation</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Giridhar Eye Institute, Kochi</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 484 235 6789</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>venkat@giridhareye.com</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.7/5 (110+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DL</div>
+            <div>
+              <div class="doctor-name">Dr. Lakshmi Devi</div>
+              <div class="doctor-specialty">Uvea Specialist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>Uveitis, Inflammatory Eye Diseases, Immunosuppressive Therapy</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>12+ years in uveal disorders and ocular inflammation</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Nethradhama Super Specialty Eye Hospital, Bangalore</span>
+            </div>
+            <div class="contact-item">
+              <span>📞</span>
+              <span>+91 80 2553 3311</span>
+            </div>
+            <div class="contact-item">
+              <span>📧</span>
+              <span>lakshmi@nethradhama.org</span>
+            </div>
+          </div>
+          <div class="rating">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <div class="rating-text">4.8/5 (95+ reviews)</div>
+          </div>
+        </div>
+
+        <div class="doctor-card">
+          <div class="doctor-header">
+            <div class="doctor-avatar">DA</div>
+            <div>
+              <div class="doctor-name">Dr. Arjun Menon</div>
+              <div class="doctor-specialty">Comprehensive Ophthalmologist</div>
+            </div>
+          </div>
+          <div class="doctor-info">
+            <h4>Specialization</h4>
+            <p>General Eye Care, Diabetic Eye Disease, Age-related Eye Problems</p>
+          </div>
+          <div class="doctor-info">
+            <h4>Experience</h4>
+            <p>19+ years in comprehensive eye care and community ophthalmology</p>
+          </div>
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>🏥</span>
+              <span>Elite Eye Care, Trichy</span>
+            </div>
+            <div class="contact-item">
+              <span
